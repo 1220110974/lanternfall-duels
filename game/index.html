@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall Duels — a three-lane card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div class="brand"><span class="brand-lantern">◆</span> LANTERNFALL DUELS</div>
+    <div id="turn-banner">Round 1 · Your move</div>
+    <div class="top-actions">
+      <button id="btn-help" class="ghost-btn" type="button">How to play</button>
+      <button id="btn-sound" class="ghost-btn" type="button">Sound: on</button>
+      <button id="btn-restart" class="ghost-btn" type="button">New duel</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="foe-zone" class="zone">
+      <div class="hero-row">
+        <div class="hero foe-hero">
+          <div class="hero-portrait foe-portrait" aria-hidden="true">♟</div>
+          <div class="hero-meta">
+            <div class="hero-name">The Gloam Warden</div>
+            <div class="hero-sub" id="foe-intent">Intent: watching your lanterns…</div>
+          </div>
+          <div class="life-orb foe-life"><span id="foe-life">20</span><small>LIFE</small></div>
+          <div class="pile-counts"><span id="foe-deck">Deck 18</span><span id="foe-hand-count">Hand 5</span></div>
+        </div>
+        <div id="foe-hand" class="foe-hand" aria-label="Opponent hand"></div>
+      </div>
+      <div id="foe-lanes" class="lanes"></div>
+    </section>
+
+    <div id="midline">
+      <div id="lane-labels"><span>EMBER LANE ▲</span><span>TIDE LANE ●</span><span>THORN LANE ✚</span></div>
+      <div id="message" role="status">Play a card, then end your turn. Empty lanes let attacks through to the hero.</div>
+      <button id="btn-end" type="button">End turn ▸</button>
+    </div>
+
+    <section id="hero-zone" class="zone">
+      <div id="hero-lanes" class="lanes"></div>
+      <div class="hero-row">
+        <div class="hero player-hero">
+          <div class="hero-portrait player-portrait" aria-hidden="true">✦</div>
+          <div class="hero-meta">
+            <div class="hero-name">You, Keeper of Lanterns</div>
+            <div class="hero-sub" id="energy-label">Lanterns lit: 3 / 3</div>
+          </div>
+          <div id="energy-pips" aria-label="Energy"></div>
+          <div class="life-orb player-life"><span id="player-life">20</span><small>LIFE</small></div>
+          <div class="pile-counts"><span id="player-deck">Deck 18</span><span id="player-discard">Spent 0</span></div>
+        </div>
+      </div>
+      <div id="hand" aria-label="Your hand"></div>
+    </section>
+  </main>
+
+  <div id="overlay" class="overlay">
+    <div class="overlay-card" id="overlay-card"></div>
+  </div>
+  <div id="toast" aria-live="polite"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
